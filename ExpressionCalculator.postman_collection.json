@@ -1,0 +1,1055 @@
+{
+  "info": {
+    "_postman_id": "expr-calc-api-collection",
+    "name": "ExpressionCalculator API",
+    "description": "Complete test collection for ExpressionCalculator Web API\n\nTest mathematical expressions with proper operator precedence and error handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Valid Expressions",
+      "description": "Test valid mathematical expressions",
+      "item": [
+        {
+          "name": "Basic Addition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"2+3\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Response has expression and result', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('expression');",
+                  "    pm.expect(jsonData).to.have.property('result');",
+                  "});",
+                  "pm.test('Result equals 5', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Basic Subtraction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"10-5\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Basic Multiplication",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"2*3\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Basic Division",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"10/2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Operator Precedence",
+      "description": "Test expressions requiring proper operator precedence (multiplication/division before addition/subtraction)",
+      "item": [
+        {
+          "name": "Precedence: 4+5*2 (Expected: 14, NOT 18)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4+5*2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Result equals 14 (precedence correct)', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(14);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Precedence: 10-2*3 (Expected: 4, NOT 24)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"10-2*3\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 4', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(4);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Precedence: 2*3+4 (Expected: 10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"2*3+4\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Precedence: 100/10+5*2 (Expected: 20)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"100/10+5*2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Left-to-Right Evaluation",
+      "description": "Test expressions with equal precedence operators (should evaluate left-to-right)",
+      "item": [
+        {
+          "name": "Left-to-Right: 2*3*4 (Expected: 24)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"2*3*4\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 24 (left-to-right)', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(24);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Left-to-Right: 100/2/5 (Expected: 10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"100/2/5\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 10', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(10);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Left-to-Right: 10-1-2-3 (Expected: 4)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"10-1-2-3\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Decimal Division",
+      "description": "Test decimal/fractional division results",
+      "item": [
+        {
+          "name": "Decimal: 1/2 (Expected: 0.5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"1/2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 0.5', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(0.5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Decimal: 3/2 (Expected: 1.5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"3/2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Decimal: 4+5/2 (Expected: 6.5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4+5/2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 6.5', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(6.5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Decimal: 4+5/2-1 (Expected: 5.5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4+5/2-1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 5.5', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(5.5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Complex Expressions",
+      "description": "Test complex multi-operator expressions",
+      "item": [
+        {
+          "name": "Complex: 10-2*3+100/5 (Expected: 24)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"10-2*3+100/5\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Result equals 24', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(24);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complex: 2+3*4/2-1 (Expected: 7)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"2+3*4/2-1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "description": "Test error handling and validation",
+      "item": [
+        {
+          "name": "ERROR: Empty Expression",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400 (Bad Request)', function() {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('Has error code', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('errorCode');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR: Division by Zero",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"10/0\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function() {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('Error code is DIVISION_BY_ZERO', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.errorCode).to.equal('DIVISION_BY_ZERO');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR: Invalid Character (#)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4+5#2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function() {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR: Consecutive Operators (++)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4++5\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function() {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR: Operator at Start (+4)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"+4\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function() {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ERROR: Operator at End (4+)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4+\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 400', function() {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Edge Cases",
+      "description": "Test edge cases and special scenarios",
+      "item": [
+        {
+          "name": "Edge: Large Numbers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"999999999+999999999\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Result is correct', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(1999999998);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edge: Single Number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"42\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edge: Expression with Spaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"4 + 5 * 2\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200', function() {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Result equals 14', function() {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.result).to.equal(14);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edge: Zero Operations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expression\": \"0+0\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calculations/evaluate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calculations",
+                "evaluate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5131",
+      "type": "string"
+    }
+  ]
+}
