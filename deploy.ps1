@@ -6,63 +6,65 @@ $username = "surekhakolekar9-sp"
 $repo = "ExpressionCalculator"
 $repoUrl = "https://github.com/$username/$repo.git"
 
-Write-Host "================================================" -ForegroundColor Cyan
-Write-Host "ExpressionCalculator - GitHub Deployment" -ForegroundColor Cyan
-Write-Host "================================================" -ForegroundColor Cyan
+Write-Host "================================================"
+Write-Host "ExpressionCalculator - GitHub Deployment"
+Write-Host "================================================"
 Write-Host ""
 
 # Check if we're in the right directory
 if (-not (Test-Path ".git")) {
-    Write-Host "ERROR: Not a git repository. Please run this from the project root." -ForegroundColor Red
+    Write-Host "ERROR: Not a git repository. Please run this from the project root."
     exit 1
 }
 
-Write-Host "Step 1: Configuring remote repository..." -ForegroundColor Green
-Write-Host "Repository URL: $repoUrl" -ForegroundColor Gray
+Write-Host "Step 1: Configuring remote repository..."
+Write-Host "Repository URL: $repoUrl"
+Write-Host ""
 
 # Check if remote already exists
 if (git config --get remote.origin.url) {
-    Write-Host "⚠️  Remote 'origin' already configured. Updating..." -ForegroundColor Yellow
+    Write-Host "Remote 'origin' already configured. Updating..."
     git remote set-url origin $repoUrl
 } else {
-    Write-Host "Adding new remote 'origin'..." -ForegroundColor Gray
+    Write-Host "Adding new remote 'origin'..."
     git remote add origin $repoUrl
 }
 
 Write-Host ""
-Write-Host "Step 2: Preparing branch for GitHub..." -ForegroundColor Green
+Write-Host "Step 2: Preparing branch for GitHub..."
 git branch -M main
-Write-Host "✓ Branch renamed to 'main'" -ForegroundColor Green
+Write-Host "Branch renamed to 'main'"
 
 Write-Host ""
-Write-Host "Step 3: Pushing code to GitHub..." -ForegroundColor Green
-Write-Host "⚠️  You will be prompted for your GitHub Personal Access Token" -ForegroundColor Yellow
+Write-Host "Step 3: Pushing code to GitHub..."
+Write-Host "You will be prompted for your GitHub Personal Access Token"
 Write-Host ""
 
 git push -u origin main
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host ""
-    Write-Host "================================================" -ForegroundColor Green
-    Write-Host "✅ Deployment Successful!" -ForegroundColor Green
-    Write-Host "================================================" -ForegroundColor Green
+    Write-Host "================================================"
+    Write-Host "SUCCESS! Deployment Complete!"
+    Write-Host "================================================"
     Write-Host ""
-    Write-Host "Repository is now live at:" -ForegroundColor Gray
-    Write-Host "https://github.com/$username/$repo" -ForegroundColor Cyan
+    Write-Host "Repository is now live at:"
+    Write-Host "https://github.com/$username/$repo"
     Write-Host ""
-    Write-Host "Next steps:" -ForegroundColor Gray
-    Write-Host "  1. Visit your repository on GitHub" -ForegroundColor Gray
-    Write-Host "  2. Verify all files are present" -ForegroundColor Gray
-    Write-Host "  3. Add repository topics (optional)" -ForegroundColor Gray
-    Write-Host "  4. Share the link with your team" -ForegroundColor Gray
+    Write-Host "Next steps:"
+    Write-Host "  1. Visit your repository on GitHub"
+    Write-Host "  2. Verify all files are present"
+    Write-Host "  3. Add repository topics (optional)"
+    Write-Host "  4. Share the link with your team"
     Write-Host ""
 } else {
     Write-Host ""
-    Write-Host "❌ Deployment failed. Please check the error messages above." -ForegroundColor Red
+    Write-Host "FAILED! Deployment did not complete."
     Write-Host ""
-    Write-Host "Common issues:" -ForegroundColor Gray
-    Write-Host "  - Invalid Personal Access Token" -ForegroundColor Gray
-    Write-Host "  - Repository doesn't exist on GitHub" -ForegroundColor Gray
-    Write-Host "  - Repository is not empty (should be created empty)" -ForegroundColor Gray
+    Write-Host "Common issues:"
+    Write-Host "  - Invalid Personal Access Token"
+    Write-Host "  - Repository does not exist on GitHub"
+    Write-Host "  - Repository is not empty (create empty repo first)"
+    Write-Host ""
     exit 1
 }
